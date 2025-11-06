@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StorySlime - Reading With Attitude</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'bubble-gum-pink': '#FFC2E2',
+              'neon-lime': '#39FF14',
+              'tangerine-orange': '#FF9500',
+              'deep-purple': '#2D0B5A',
+            },
+            fontFamily: {
+              'bungee-shade': ['"Bungee Shade"', 'cursive'],
+              'baloo': ['"Baloo 2"', 'sans-serif'],
+            },
+            keyframes: {
+              gooPulse: {
+                '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                '50%': { transform: 'scale(1.05)', opacity: '0.8' },
+              }
+            },
+            animation: {
+              gooPulse: 'gooPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            dropShadow: {
+              'outline-purple': [
+                '2px 2px 0 #2D0B5A',
+                '-2px -2px 0 #2D0B5A',
+                '2px -2px 0 #2D0B5A',
+                '-2px 2px 0 #2D0B5A',
+              ]
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- ES Module Shims -->
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+    
+    <!-- Import Map -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "@google/genai": "https://esm.sh/@google/genai"
+      }
+    }
+    </script>
+
+</head>
+<body class="bg-bubble-gum-pink">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
